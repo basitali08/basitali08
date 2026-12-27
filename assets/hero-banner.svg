@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="148" viewBox="0 0 860 148">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b111d"/>
+      <stop offset="50%" stop-color="#0d1424"/>
+      <stop offset="100%" stop-color="#090d14"/>
+    </linearGradient>
+    <linearGradient id="borderShimmer" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00f5ff" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#a855f7" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="45%" stop-color="#a78bfa"/>
+      <stop offset="85%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="orbA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9333ea" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#9333ea" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbC" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cardClip"><rect width="860" height="148" rx="14"/></clipPath>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#3b82f6" fill-opacity="0.18"/>
+    </pattern>
+  </defs>
+  <style>
+    .border-trace {
+      animation: trace 6s linear infinite;
+    }
+    @keyframes trace {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -2016; }
+    }
+    .orb1 { animation: float1 9s ease-in-out infinite alternate; }
+    .orb2 { animation: float2 11s ease-in-out infinite alternate; }
+    .orb3 { animation: float3 8s ease-in-out infinite alternate; }
+    @keyframes float1 { from { transform: translate(0, 0); } to { transform: translate(90px, 18px); } }
+    @keyframes float2 { from { transform: translate(0, 0); } to { transform: translate(-80px, -14px); } }
+    @keyframes float3 { from { transform: translate(0, 0); } to { transform: translate(50px, -20px); } }
+
+    .pulse-dot { animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .role {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: cycle 12s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    .r1 { animation-delay: 0s; }
+    .r2 { animation-delay: 3s; }
+    .r3 { animation-delay: 6s; }
+    .r4 { animation-delay: 9s; }
+    @keyframes cycle {
+      0%   { opacity: 0; transform: translateY(16px); }
+      5%   { opacity: 1; transform: translateY(0); }
+      22%  { opacity: 1; transform: translateY(0); }
+      26%  { opacity: 0; transform: translateY(-14px); }
+      100% { opacity: 0; transform: translateY(-14px); }
+    }
+    .sub-in {
+      opacity: 0;
+      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pill {
+      animation: pillGlow 4s ease-in-out infinite alternate;
+    }
+    @keyframes pillGlow {
+      from { stroke-opacity: 0.35; }
+      to { stroke-opacity: 0.85; }
+    }
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="860" height="148" fill="url(#bgGrad)"/>
+    <rect width="860" height="148" fill="url(#dots)"/>
+    <ellipse class="orb1" cx="180" cy="80" rx="220" ry="110" fill="url(#orbA)"/>
+    <ellipse class="orb2" cx="680" cy="70" rx="210" ry="100" fill="url(#orbB)"/>
+    <ellipse class="orb3" cx="440" cy="130" rx="190" ry="80" fill="url(#orbC)"/>
+  </g>
+
+  <rect x="0.75" y="0.75" width="858.5" height="146.5" rx="13.5" fill="none" stroke="#1f6feb" stroke-width="1" stroke-opacity="0.4"/>
+  <rect x="0.75" y="0.75" width="858.5" height="146.5" rx="13.5" fill="none" stroke="url(#borderShimmer)" stroke-width="1.8" stroke-dasharray="220 2016" class="border-trace"/>
+
+  <!-- Status pill -->
+  <g transform="translate(328.0, 18)">
+    <rect width="204" height="24" rx="12" fill="#0d1b2a" stroke="#10b981" stroke-width="1" class="pill"/>
+    <circle cx="16" cy="12" r="3.5" fill="#10b981" class="pulse-dot"/>
+    <text x="108" y="16" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" text-anchor="middle" letter-spacing="1.2">AVAILABLE · AI &amp; FULL STACK</text>
+  </g>
+
+  <!-- Animated cycling role headline -->
+  <g text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="33" letter-spacing="-0.5">
+    <text x="430.0" y="86" fill="url(#titleGrad)" class="role r1">AGENTIC AI ENGINEER</text>
+    <text x="430.0" y="86" fill="url(#titleGrad)" class="role r2">LANGGRAPH MULTI-AGENT ARCHITECT</text>
+    <text x="430.0" y="86" fill="url(#titleGrad)" class="role r3">FASTAPI &amp; HYBRID RAG BUILDER</text>
+    <text x="430.0" y="86" fill="url(#titleGrad)" class="role r4">ML &amp; DEEP LEARNING DEVELOPER</text>
+  </g>
+
+  <!-- Subtitle -->
+  <text x="430.0" y="114" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" text-anchor="middle" class="sub-in">
+    Designing autonomous multi-agent systems with <tspan fill="#38bdf8">Python</tspan> · <tspan fill="#a78bfa">LangGraph</tspan> · <tspan fill="#2dd4bf">FastAPI</tspan> · <tspan fill="#fbbf24">PyTorch</tspan> · <tspan fill="#34d399">Next.js + GSAP</tspan>
+  </text>
+
+  <!-- Bottom animated progress bar -->
+  <rect x="260" y="129" width="340" height="3" rx="1.5" fill="#1e293b"/>
+  <rect x="260" y="129" width="0" height="3" rx="1.5" fill="url(#titleGrad)">
+    <animate attributeName="width" values="0;340;340;0" keyTimes="0;0.78;0.92;1" dur="3s" repeatCount="indefinite"/>
+  </rect>
+</svg>
